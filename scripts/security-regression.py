@@ -60,7 +60,8 @@ for page in ROOT.glob("*.html"):
 for reference in parser.references:
     if reference in {"/", ""} or reference.startswith(("#", "http:", "https:", "mailto:", "data:")):
         continue
-    local = ROOT / reference.split("?", 1)[0].split("#", 1)[0]
+    local_path = reference.split("?", 1)[0].split("#", 1)[0]
+    local = ROOT / local_path.lstrip("/") if local_path.startswith("/") else ROOT / local_path
     check(local.is_file(), f"missing local reference: {reference}")
 
 ET.parse(ROOT / "sitemap.xml")

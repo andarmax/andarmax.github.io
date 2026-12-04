@@ -2,15 +2,22 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="ANDAR | Cyber Security Engineering, Blue Team & Homelab Architecture" />
+<meta name="description" content="Portofolio ANDAR tentang keamanan siber defensif, OSINT, Blue Team, dan arsitektur homelab." />
 <meta name="theme-color" content="#050b08" />
 <link rel="canonical" href="https://andarmax.github.io/" />
-<meta property="og:title" content="ANDAR | Cyber Security" />
-<meta property="og:description" content="Cyber security, Blue Team, OSINT, dan homelab architecture." />
+<meta property="og:title" content="ANDAR | Cybersecurity, OSINT &amp; Blue Team" />
+<meta property="og:description" content="Portofolio keamanan siber defensif, OSINT, Blue Team, dan arsitektur homelab." />
 <meta property="og:url" content="https://andarmax.github.io/" />
 <meta property="og:type" content="website" />
+<meta property="og:image" content="https://andarmax.github.io/profile.webp" />
+<meta property="og:image:alt" content="Profil ANDAR" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="ANDAR | Cybersecurity, OSINT &amp; Blue Team" />
+<meta name="twitter:description" content="Portofolio keamanan siber defensif, OSINT, Blue Team, dan arsitektur homelab." />
+<meta name="twitter:image" content="https://andarmax.github.io/profile.webp" />
+<meta name="twitter:image:alt" content="Profil ANDAR" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☠</text></svg>">
-<title>ANDAR | Cyber Security</title>
+<title>ANDAR | Cybersecurity, OSINT &amp; Blue Team</title>
 <link rel="stylesheet" href="assets/css/main.css" />
 <style>
 .hero{text-align:center;padding:14px 20px 20px;}
@@ -22,8 +29,9 @@
 </head>
 <body>
 <canvas id="matrix"></canvas>
+<a class="skip-link" href="#main-content">Lewati ke konten</a>
 <nav class="navbar" aria-label="Navigasi utama">
-<a class="nav-btn active" href="#about">ABOUT</a>
+<a class="nav-btn active" href="#about" aria-current="location">ABOUT</a>
 <a class="nav-btn" href="#skills">SKILLS</a>
 <a class="nav-btn" href="#lab">HOMELAB</a>
 <a class="nav-btn" href="#projects">PROJECTS</a>
@@ -41,13 +49,14 @@
 <div id="clock" style="display:inline-block;margin-top:10px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,0.6);font-size:0.85rem;">00:00:00 // WIB</div>
 </header>
 
-<main class="container">
+<main id="main-content" class="container">
 <section id="about" class="card">
 <h2>ABOUT // 自己紹介</h2>
 <p>Portfolio keamanan siber defensif, rekayasa deteksi ancaman (Blue Team), dan riset infrastruktur mandiri.</p>
 <div style="margin-top:14px;">
 <a class="btn" href="https://github.com/andarmax" target="_blank" rel="noreferrer">[GH] GitHub</a>
-<a class="btn" href=".well-known/security.txt">[POLICY] Security.txt</a>
+<a class="btn" href="/.well-known/security.txt">[POLICY] Security.txt</a>
+<button class="btn print-action" id="print-cv" type="button">PRINT / SAVE CV AS PDF</button>
 </div>
 </section>
 
@@ -103,16 +112,34 @@
 <section id="projects" class="card">
 <h2>ENGINEERING & LABS // プロジェクト</h2>
 <div class="grid-2">
-<div class="project-card" style="background:rgba(0,0,0,0.45);border:1px dashed var(--line);border-radius:12px;padding:16px;">
-  <h3 style="margin:0 0 6px;">Homelab Network Hardening</h3>
-  <p style="color:#b2d8be;font-size:0.88rem;margin:0 0 10px;">Segmentasi subnet virtual, pemfilteran paket lintas-interface, dan monitoring berbasis syslog.</p>
-  <span class="tag">pfSense</span><span class="tag">Linux</span>
-</div>
-<div class="project-card" style="background:rgba(0,0,0,0.45);border:1px dashed var(--line);border-radius:12px;padding:16px;">
-  <h3 style="margin:0 0 6px;">OSINT Reconnaissance Toolkit</h3>
-  <p style="color:#b2d8be;font-size:0.88rem;margin:0 0 10px;">Otomasi Python untuk pengumpulan intelijen sumber terbuka dan analisis jejak infrastruktur domain.</p>
-  <span class="tag">Python</span><span class="tag">OSINT</span>
-</div>
+<article class="project-card">
+  <h3>Homelab Network Hardening</h3>
+  <dl class="project-facts">
+    <dt>Masalah</dt><dd>Memisahkan lingkungan lab dan membatasi lalu lintas antar-subnet.</dd>
+    <dt>Implementasi</dt><dd>Segmentasi subnet virtual, pemfilteran paket lintas-interface, dan monitoring berbasis syslog.</dd>
+    <dt>Hasil / verifikasi</dt><dd>Rincian hasil pengujian belum dipublikasikan pada situs ini.</dd>
+  </dl>
+  <div class="project-tags"><span class="tag">pfSense</span><span class="tag">Linux</span><span class="tag">Syslog</span></div>
+  <details class="project-details">
+    <summary>Catatan arsitektur</summary>
+    <p>Diagram homelab di atas memperlihatkan gateway firewall, VLAN 10 untuk SEC LAB &amp; SIEM, serta VLAN 20 sebagai sandbox terisolasi.</p>
+  </details>
+  <p class="project-repo-note">Repositori publik proyek ini belum diberikan.</p>
+</article>
+<article class="project-card">
+  <h3>OSINT Reconnaissance Toolkit</h3>
+  <dl class="project-facts">
+    <dt>Masalah</dt><dd>Pengumpulan intelijen sumber terbuka dan peninjauan jejak infrastruktur domain.</dd>
+    <dt>Implementasi</dt><dd>Otomasi Python untuk pengumpulan intelijen sumber terbuka dan analisis jejak infrastruktur domain.</dd>
+    <dt>Hasil / verifikasi</dt><dd>Rincian hasil pengujian belum dipublikasikan pada situs ini.</dd>
+  </dl>
+  <div class="project-tags"><span class="tag">Python</span><span class="tag">OSINT</span></div>
+  <details class="project-details">
+    <summary>Catatan teknis</summary>
+    <p>Deskripsi cakupan di halaman ini terbatas pada pengumpulan OSINT dan analisis jejak infrastruktur domain; implementasi dan hasil belum dirinci.</p>
+  </details>
+  <p class="project-repo-note">Repositori publik proyek ini belum diberikan.</p>
+</article>
 </div>
 </section>
 
@@ -123,9 +150,9 @@
   <span class="dot" style="background:#ff5f56;"></span>
   <span class="dot" style="background:#ffbd2e;"></span>
   <span class="dot" style="background:#27c93f;"></span>
-  <span style="color:var(--primary);margin-left:6px;">andar@security-box:~</span>
+  <span style="color:var(--primary);margin-left:6px;">guest@andarmax:~$</span>
 </div>
-<div id="term-output" class="terminal-body">
+<div id="term-output" class="terminal-body" aria-live="polite" aria-relevant="additions text">
   <div>System initialized. Type <span style="color:var(--primary);">help</span> to view commands.</div>
 </div>
 <div class="terminal-input-row">
@@ -142,6 +169,22 @@
 <script src="assets/js/matrix.js"></script>
 <script>
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('id-ID',{hour12:false,timeZone:'Asia/Jakarta'})+' // WIB';}tick();setInterval(tick,1000);
+
+document.getElementById('print-cv').addEventListener('click', () => window.print());
+
+const sectionLinks = [...document.querySelectorAll('.navbar a[href^="#"]')];
+const sectionObserver = new IntersectionObserver((entries) => {
+  const visible = entries.filter((entry) => entry.isIntersecting)
+    .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+  if (!visible) return;
+  sectionLinks.forEach((link) => {
+    const current = link.hash === `#${visible.target.id}`;
+    link.classList.toggle('active', current);
+    if (current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.25, 0.5, 0.75] });
+document.querySelectorAll('main section[id]').forEach((section) => sectionObserver.observe(section));
 
 // Terminal Shell Logic
 const tIn = document.getElementById('term-input');
